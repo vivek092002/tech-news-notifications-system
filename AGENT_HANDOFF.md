@@ -22,7 +22,7 @@ This file tracks all architectural decisions, created/modified files, configurat
 - `AGENT_HANDOFF.md` — This handoff & changelog file.
 
 ### Backend (`backend/`)
-- `backend/pom.xml` — Maven project (Spring Web, Data JPA, H2, PostgreSQL, Jsoup, Web-Push, Apache HttpClient, BouncyCastle).
+- `backend/pom.xml` — Maven project (Spring Web, Data JPA, H2, PostgreSQL, Jsoup, Web-Push, `org.bitbucket.b_c:jose4j:0.7.9` for compile-time `JoseException`, Apache HttpClient, BouncyCastle).
 - `backend/src/main/resources/application.yml` — Config for port `8080`, H2 local DB (`./data/newsfeed`), Postgres env overrides, `GEMINI_API_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `FRONTEND_URL`, and `app.tldr.url`.
 - `backend/src/main/java/com/newsfeed/NewsfeedApplication.java` — Main Spring Boot entrypoint with `@EnableScheduling`.
 - `backend/src/main/java/com/newsfeed/config/CorsConfig.java` — CORS config for `/api/**`.
@@ -36,11 +36,11 @@ This file tracks all architectural decisions, created/modified files, configurat
 - `backend/src/main/java/com/newsfeed/service/TldrScraperService.java` — Scrapes `https://tldr.tech/api/latest/tech` (`article.mt-3`), skips `(Sponsor)` and `advertise.tldr.tech`, strips `utm_*` params, hashes URL (SHA-256), fetches full article text, summarizes, saves, and pushes alerts.
 - `backend/src/main/java/com/newsfeed/service/ScraperScheduler.java` — `@Scheduled` poller every 2 minutes (`app.tldr.poll-interval-ms`).
 - `backend/src/main/java/com/newsfeed/controller/NewsController.java` — `GET /api/news`, `GET /api/news/{id}`, `POST /api/scrape`.
-- `backend/src/main/java/com/newsfeed/controller/PushController.java` — `GET /api/push/public-key`, `POST /api/push/subscribe`.
+- `backend/src/main/java/com/newsfeed/controller/PushController.java` — `GET /api/push/public-key`, `POST /api/push/subscribe`, `POST /api/push/test`.
 
 ### Frontend (`frontend/`)
 - `frontend/package.json` — React 19 + Vite 6.
-- `frontend/vite.config.js` — Vite config with `/api` proxy to `http://localhost:8080`.
+- `frontend/vite.config.js` — Vite config with `allowedHosts: true` (for Cloudflare Tunnel) and `/api` proxy to `http://localhost:8080`.
 - `frontend/index.html` — PWA meta tags, manifest, and icon links.
 - `frontend/public/manifest.json` — Standalone PWA manifest.
 - `frontend/public/sw.js` — Service worker handling `push` and `notificationclick` (navigates/opens `/news/:id`).
@@ -77,5 +77,5 @@ npm run dev
 ---
 
 ## 4. Verification Status
-- [x] `mvn -f backend/pom.xml compile` — **PASSED** (`BUILD SUCCESS`)
+- [x] `mvn -f backend/pom.xml clean compile` — **PASSED** (`BUILD SUCCESS`, 13 source files compiled)
 - [x] `cd frontend && npm install && npm run build` — **PASSED** (`vite build` succeeded, 30 modules transformed)

@@ -4,6 +4,7 @@ import {
   fetchNews,
   fetchVapidPublicKey,
   savePushSubscription,
+  sendTestPush,
   triggerScrape,
   urlBase64ToUint8Array,
 } from './api';
@@ -110,6 +111,15 @@ export default function App() {
     }
   }
 
+  async function handleTestPush() {
+    try {
+      setError('');
+      await sendTestPush();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
     <div className="container">
       <header className="header">
@@ -134,9 +144,16 @@ export default function App() {
           </button>
 
           {!articleId && (
-            <button className="btn btn-secondary" onClick={handleScrapeNow} disabled={scraping}>
-              {scraping ? 'Checking...' : 'Check Now'}
-            </button>
+            <>
+              <button className="btn btn-secondary" onClick={handleScrapeNow} disabled={scraping}>
+                {scraping ? 'Checking...' : 'Check Now'}
+              </button>
+              {pushStatus === 'enabled' && (
+                <button className="btn btn-secondary" onClick={handleTestPush}>
+                  Send Test Alert
+                </button>
+              )}
+            </>
           )}
         </div>
       </header>

@@ -35,6 +35,12 @@ export async function savePushSubscription(subscription) {
   return res.json();
 }
 
+export async function sendTestPush() {
+  const res = await fetch(`${API_BASE}/api/push/test`, { method: 'POST' });
+  if (!res.ok) throw new Error('Failed to send test alert');
+  return res.json();
+}
+
 export function urlBase64ToUint8Array(base64String) {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');

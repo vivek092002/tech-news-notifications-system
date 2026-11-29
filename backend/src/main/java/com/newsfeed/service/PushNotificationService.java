@@ -6,7 +6,6 @@ import com.newsfeed.model.PushSubscriptionEntity;
 import com.newsfeed.repository.PushSubscriptionRepository;
 import nl.martijndwars.webpush.Notification;
 import nl.martijndwars.webpush.PushService;
-import org.apache.http.HttpResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class PushNotificationService {
@@ -51,8 +51,8 @@ public class PushNotificationService {
         String payload;
         try {
             payload = objectMapper.writeValueAsString(Map.of(
-                    "title", article.getTitle(),
-                    "body", article.getSummary50w(),
+                    "title", Objects.toString(article.getTitle(), "News Update"),
+                    "body", Objects.toString(article.getSummary50w(), ""),
                     "url", "/news/" + article.getId()
             ));
         } catch (Exception e) {
@@ -70,7 +70,8 @@ public class PushNotificationService {
                         sub.getAuth(),
                         payloadBytes
                 );
-                HttpResponse response = pushService.send(notification);
+                var response = pushService.send(notification);
+                if (response == null) continue;
                 int status = response.getStatusLine().getStatusCode();
                 if (status == 404 || status == 410) {
                     log.info("Removing expired push subscription id={}", sub.getId());

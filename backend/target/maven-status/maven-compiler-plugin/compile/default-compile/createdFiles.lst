@@ -1,0 +1,15 @@
+com/newsfeed/controller/PushController$Keys.class
+com/newsfeed/service/TldrScraperService.class
+com/newsfeed/model/Article.class
+com/newsfeed/controller/NewsController.class
+com/newsfeed/controller/PushController$SubscriptionRequest.class
+com/newsfeed/controller/PushController.class
+com/newsfeed/NewsfeedApplication.class
+com/newsfeed/repository/PushSubscriptionRepository.class
+com/newsfeed/config/CorsConfig.class
+com/newsfeed/service/PushNotificationService.class
+com/newsfeed/model/PushSubscriptionEntity.class
+com/newsfeed/service/ScraperScheduler.class
+com/newsfeed/service/SummarizerService.class
+com/newsfeed/config/WebPushConfig.class
+com/newsfeed/repository/ArticleRepository.class
