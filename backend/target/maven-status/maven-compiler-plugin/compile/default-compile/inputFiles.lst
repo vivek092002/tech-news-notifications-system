@@ -1,0 +1,13 @@
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/NewsfeedApplication.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/config/CorsConfig.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/config/WebPushConfig.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/controller/NewsController.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/controller/PushController.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/model/Article.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/model/PushSubscriptionEntity.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/repository/ArticleRepository.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/repository/PushSubscriptionRepository.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/service/PushNotificationService.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/service/ScraperScheduler.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/service/SummarizerService.java
+/Users/vivekkumar/projects/newsfeed/backend/src/main/java/com/newsfeed/service/TldrScraperService.java
